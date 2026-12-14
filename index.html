@@ -71,7 +71,7 @@ html[data-theme="dark"] .certbar button[aria-pressed="true"]{color:var(--accent)
 .hero p{margin:7px 0 0;color:var(--muted);font-size:13.5px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:13px 0}
 .card>h2{font-size:14.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.card>h2 .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.card>h2 .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg button{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:12px 8px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.35;text-align:center}
 .seg button small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:3px}
@@ -101,6 +101,8 @@ html[data-theme="dark"] .cta{color:#08120d}
 html[data-theme="dark"] .rrow .best{color:var(--accent)}
 
 /* exam screen */
+body.exam-run .topbar{display:none}
+body.exam-run{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .exambar{position:sticky;top:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
 .exambar .in{display:flex;align-items:center;gap:10px;height:54px;max-width:720px;margin:0 auto;padding:0 16px}
 .timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:5px 10px;border-radius:10px;background:var(--weak);color:var(--accent2)}
@@ -267,6 +269,7 @@ const LETTER = ['①', '②', '③', '④'];
 /* ---------- render root ---------- */
 function render() {
   document.documentElement.dataset.cert = S.cert;
+  document.body.classList.toggle('exam-run', S.tab === 'exam' && S.screen === 'running');
   renderCertbar();
   const app = document.getElementById('app');
   app.innerHTML = '';
@@ -318,7 +321,7 @@ function examHome() {
     </section>`));
 
   const info = el('<section class="card"></section>');
-  info.innerHTML = '<h2>ℹ️ 시험 정보<span class="tag">2026년 기준</span></h2>';
+  info.innerHTML = '<h2>ℹ️ 시험 정보<span class="tag">2026</span></h2>';
   Object.entries(c.info).forEach(([k, v]) => {
     info.appendChild(el(`<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`));
   });
@@ -649,11 +652,11 @@ function examResult() {
   const tb = tbl.querySelector('tbody');
   r.subjects.forEach(s => {
     const over = c.hasFail && s.total && s.score < c.failScore;
-    tb.appendChild(el(`<tr>
+    tb.insertAdjacentHTML('beforeend', `<tr>
       <td>${esc(s.name)}</td><td>${s.right}/${s.total}</td>
       <td class="${over ? 'failcell' : ''}">${s.score}</td>
       ${showVerdict ? `<td class="${over ? 'failcell' : 'passcell'}">${s.total === 0 ? '-' : over ? '과락' : '통과'}</td>` : ''}
-    </tr>`));
+    </tr>`);
   });
   card.appendChild(tbl);
 
@@ -732,7 +735,7 @@ function renderNotes() {
       else if (b.t === 'table') {
         const t = el(`<table class="ntable"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody></tbody></table>`);
         const tb = t.querySelector('tbody');
-        b.rows.forEach(r => tb.appendChild(el(`<tr>${r.map(cd => `<td>${esc(cd)}</td>`).join('')}</tr>`)));
+        b.rows.forEach(r => tb.insertAdjacentHTML('beforeend', `<tr>${r.map(cd => `<td>${esc(cd)}</td>`).join('')}</tr>`));
         body.appendChild(t);
       }
     });
