@@ -642,8 +642,9 @@ function examResult() {
     <div class="sub">${r.right} / ${r.total}문항 정답 · 합격 기준 ${c.passScore}점${c.hasFail ? ' + 과목당 ' + c.failScore + '점' : ' (과락 없음)'}</div>
   </div>`));
 
+  const showVerdict = !!c.hasFail;
   const tbl = el(`<table class="stbl"><thead><tr>
-    <th>과목</th><th>정답</th><th>점수</th><th>판정</th>
+    <th>과목</th><th>정답</th><th>점수</th>${showVerdict ? '<th>판정</th>' : ''}
   </tr></thead><tbody></tbody></table>`);
   const tb = tbl.querySelector('tbody');
   r.subjects.forEach(s => {
@@ -651,7 +652,7 @@ function examResult() {
     tb.appendChild(el(`<tr>
       <td>${esc(s.name)}</td><td>${s.right}/${s.total}</td>
       <td class="${over ? 'failcell' : ''}">${s.score}</td>
-      <td class="${over ? 'failcell' : 'passcell'}">${s.total === 0 ? '-' : over ? '과락' : '통과'}</td>
+      ${showVerdict ? `<td class="${over ? 'failcell' : 'passcell'}">${s.total === 0 ? '-' : over ? '과락' : '통과'}</td>` : ''}
     </tr>`));
   });
   card.appendChild(tbl);
