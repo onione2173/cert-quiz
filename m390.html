@@ -15,7 +15,10 @@
 <body>
   <figure>
     <figcaption>390 × 844 뷰포트</figcaption>
-    <iframe src="./?v=3" width="390" height="844" title="앱 390px 미리보기"></iframe>
+    <iframe id="f" width="390" height="844" title="앱 390px 미리보기"></iframe>
   </figure>
+  <script>
+    document.getElementById('f').src = './?t=' + Date.now();
+  </script>
 </body>
 </html>
