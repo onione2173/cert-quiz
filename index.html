@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f7d5d">
+<title>농학 자격증 CBT · 유기농업기능사 · 식물보호산업기사</title>
+<style>
+:root{
+  --bg:#f2f6f3; --card:#fff; --text:#18221d; --muted:#5f6d66; --line:#e2e9e4;
+  --accent:#2f7d5d; --accent2:#24634a; --weak:#e4f1ea;
+  --right:#1e8a5c; --rightbg:#e7f7ef; --rightline:#8fd6b3;
+  --wrong:#c0392b; --wrongbg:#fdecea; --wrongline:#f0a9a2;
+  --star:#f0b429; --shadow:0 1px 2px rgba(16,32,24,.05),0 8px 24px rgba(16,32,24,.06);
+  --r:16px;
+}
+html[data-cert="plant"]{
+  --accent:#1f7a6a; --accent2:#175d51; --weak:#e2f2ee;
+}
+html[data-theme="dark"]{
+  --bg:#0f1310; --card:#181d19; --text:#e8ede9; --muted:#9aa79f; --line:#28322b;
+  --accent:#6bcf9c; --accent2:#8ee0b6; --weak:#1b2a22;
+  --right:#6fdcae; --rightbg:#16342a; --rightline:#2e6b53;
+  --wrong:#ff9a8f; --wrongbg:#3a1e1b; --wrongline:#7a3a33;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  font-size:16px;line-height:1.55;letter-spacing:-.01em;min-height:100vh;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;touch-action:manipulation}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.02em}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.small{font-size:13px}.tiny{font-size:11.5px}
+.hide{display:none!important}
+
+/* top */
+.topbar{position:sticky;top:0;z-index:30;background:var(--bg);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.topbar .inner{display:flex;align-items:center;gap:8px;height:56px;max-width:720px;margin:0 auto;padding:0 16px}
+.brand{font-size:15.5px;font-weight:800;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;flex:0 0 auto}
+.iconbtn:active{transform:scale(.95)}
+.certbar{display:flex;gap:8px;padding:0 16px 10px;max-width:720px;margin:0 auto}
+.certbar button{
+  flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:9px 8px;
+  font-size:13.5px;font-weight:700;cursor:pointer;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.certbar button[aria-pressed="true"]{border-color:var(--accent);background:var(--weak);color:var(--accent2)}
+html[data-theme="dark"] .certbar button[aria-pressed="true"]{color:var(--accent)}
+
+/* tabs */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  background:color-mix(in srgb, var(--card) 92%, transparent);
+  backdrop-filter:saturate(150%) blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom)
+}
+.tabbar button{flex:1;background:none;border:0;padding:9px 4px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--muted);font-size:11.5px;font-weight:600}
+.tabbar button b{font-size:19px;line-height:1.1;font-weight:400}
+.tabbar button[aria-selected="true"]{color:var(--accent)}
+
+/* cards */
+.hero{padding:18px 0 4px}
+.hero h1{font-size:22px;line-height:1.32}
+.hero p{margin:7px 0 0;color:var(--muted);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:13px 0}
+.card>h2{font-size:14.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.card>h2 .tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1.5px solid var(--line);background:var(--card);border-radius:13px;padding:12px 8px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.35;text-align:center}
+.seg button small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:3px}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--weak);color:var(--accent2)}
+html[data-theme="dark"] .seg button[aria-pressed="true"]{color:var(--accent)}
+select{width:100%;padding:13px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-family:inherit;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) calc(50% + 1px),calc(100% - 14px) calc(50% + 1px);background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;font-size:14px}
+.row+.row{border-top:1px solid var(--line)}
+.row .k{color:var(--muted);flex:0 0 auto;font-size:13px}
+.row .v{text-align:right;font-weight:600;font-size:13px;word-break:keep-all}
+.cta{display:block;width:100%;margin-top:10px;padding:15px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:16.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(47,125,93,.25)}
+html[data-theme="dark"] .cta{color:#08120d}
+.cta:active{transform:translateY(1px)}
+.ghost{width:100%;padding:13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
+.ghost:active{background:var(--weak)}
+.ghost.warn{border-color:var(--wrongline);color:var(--wrong)}
+
+/* progress list */
+.rlist{display:flex;flex-direction:column;gap:8px}
+.rrow{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1.5px solid var(--line);border-radius:13px;background:var(--card);cursor:pointer;text-align:left;width:100%}
+.rrow[aria-pressed="true"]{border-color:var(--accent);background:var(--weak)}
+.rrow .nm{font-weight:700;font-size:14px;flex:1}
+.rrow .meta{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.4}
+.rrow .best{font-size:11px;font-weight:800;color:var(--accent2);background:var(--weak);border-radius:999px;padding:2px 7px}
+html[data-theme="dark"] .rrow .best{color:var(--accent)}
+
+/* exam screen */
+.exambar{position:sticky;top:0;z-index:25;background:var(--bg);border-bottom:1px solid var(--line)}
+.exambar .in{display:flex;align-items:center;gap:10px;height:54px;max-width:720px;margin:0 auto;padding:0 16px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px;padding:5px 10px;border-radius:10px;background:var(--weak);color:var(--accent2)}
+html[data-theme="dark"] .timer{color:var(--accent)}
+.timer.low{background:var(--wrongbg);color:var(--wrong)}
+.exambar .cnt{font-size:12.5px;color:var(--muted);font-weight:600}
+.pbar{height:4px;background:var(--line)}
+.pbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width .2s}
+.qmeta{display:flex;align-items:center;gap:7px;margin:14px 0 9px;flex-wrap:wrap}
+.badge{font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--weak);color:var(--accent2)}
+html[data-theme="dark"] .badge{color:var(--accent)}
+.badge.gray{background:var(--line);color:var(--muted)}
+.badge.fig{background:#fff3d4;color:#8a5a12}
+html[data-theme="dark"] .badge.fig{background:#3a2b12;color:#f3c97d}
+.star{margin-left:auto;border:0;background:transparent;font-size:21px;line-height:1;cursor:pointer;padding:6px 4px;color:#b9c4bd}
+.star[aria-pressed="true"]{color:var(--star)}
+.stem{font-size:17px;font-weight:650;line-height:1.5;margin:2px 0 14px;word-break:keep-all}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:13px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:15px;line-height:1.45;word-break:keep-all}
+.opt .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:1px}
+.opt .txt{flex:1}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--weak)}
+.opt[aria-pressed="true"] .num{border-color:var(--accent);background:var(--accent);color:#fff}
+.opt.right{border-color:var(--rightline);background:var(--rightbg)}
+.opt.right .num{border-color:var(--right);background:var(--right);color:#fff}
+.opt.wrong{border-color:var(--wrongline);background:var(--wrongbg)}
+.opt.wrong .num{border-color:var(--wrong);background:var(--wrong);color:#fff}
+.fb{margin-top:12px;padding:13px;border-radius:13px;border:1px solid var(--line);background:var(--card);font-size:14px;line-height:1.6;word-break:keep-all}
+.fb.ok{border-color:var(--rightline);background:var(--rightbg)}
+.fb.no{border-color:var(--wrongline);background:var(--wrongbg)}
+.fb .hd{font-weight:800;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.fb .ex{margin-top:7px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12)}
+html[data-theme="dark"] .fb .ex{border-top-color:rgba(255,255,255,.16)}
+.nav{display:flex;gap:9px;margin:16px 0 6px}
+.nav button{flex:1;padding:14px;border-radius:13px;font-weight:800;font-size:15px;cursor:pointer;border:1.5px solid var(--line);background:var(--card)}
+.nav .primary{background:var(--accent);border-color:var(--accent);color:#fff}
+html[data-theme="dark"] .nav .primary{color:#08120d}
+.nav button[disabled]{opacity:.4;cursor:default}
+.hint{margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+
+/* result */
+.score{text-align:center;padding:6px 0 2px}
+.score .big{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.score .big.pass{color:var(--right)}.score .big.fail{color:var(--wrong)}
+.score .verdict{margin-top:4px;font-size:15px;font-weight:800}
+.score .sub{font-size:12.5px;color:var(--muted);margin-top:4px}
+.stbl{width:100%;border-collapse:collapse;margin-top:12px;font-size:13.5px}
+.stbl th,.stbl td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:center}
+.stbl th{font-size:11.5px;color:var(--muted);font-weight:700}
+.stbl td:first-child,.stbl th:first-child{text-align:left}
+.stbl .failcell{color:var(--wrong);font-weight:800}
+.stbl .passcell{color:var(--right);font-weight:700}
+.notice{margin-top:10px;padding:11px 12px;border-radius:12px;background:var(--weak);color:var(--accent2);font-size:12.5px;font-weight:600;line-height:1.5}
+html[data-theme="dark"] .notice{color:var(--accent)}
+.notice.bad{background:var(--wrongbg);color:var(--wrong)}
+
+/* notes */
+.accordion{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:9px;overflow:hidden}
+.accordion>button{width:100%;display:flex;align-items:center;gap:8px;padding:14px;background:none;border:0;font-weight:700;font-size:14.5px;text-align:left;cursor:pointer}
+.accordion>button .arw{margin-left:auto;color:var(--muted);font-size:12px;transition:transform .15s}
+.accordion[open] >button .arw{transform:rotate(90deg)}
+.acc-body{padding:0 14px 14px;font-size:14px;line-height:1.68;word-break:keep-all}
+.acc-body h4{font-size:13px;color:var(--accent2);margin:14px 0 6px}
+html[data-theme="dark"] .acc-body h4{color:var(--accent)}
+.acc-body p{margin:0 0 9px}
+.acc-body ul{margin:0 0 10px;padding-left:18px}
+.acc-body li{margin:0 0 5px}
+.ntable{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:12.5px;line-height:1.5}
+.ntable th{background:var(--weak);color:var(--accent2);font-weight:800;padding:7px 6px;border:1px solid var(--line);font-size:11.5px}
+html[data-theme="dark"] .ntable th{color:var(--accent)}
+.ntable td{padding:7px 6px;border:1px solid var(--line);vertical-align:top}
+.tipbox{margin:8px 0 12px;padding:11px 12px;border-radius:12px;border:1px dashed var(--accent);background:var(--card);font-size:13px;line-height:1.6}
+.tipbox b{color:var(--accent2)}
+html[data-theme="dark"] .tipbox b{color:var(--accent)}
+.warnbox{margin:8px 0 12px;padding:11px 12px;border-radius:12px;border-left:4px solid var(--wrong);background:var(--wrongbg);font-size:13px;line-height:1.6}
+
+/* reviews */
+.rev{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;margin-bottom:10px}
+.rev .top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
+.rev .ttl{font-weight:800;font-size:14.5px;flex:1;min-width:0;line-height:1.4;word-break:keep-all}
+.rev .who{font-size:11.5px;color:var(--muted)}
+.rev .body{font-size:13.5px;line-height:1.65;word-break:keep-all}
+.rev .body ul{margin:6px 0 0;padding-left:17px}
+.rev .body li{margin-bottom:4px}
+.rev .src{margin-top:9px;font-size:11.5px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.rev .src a{color:var(--accent2);text-decoration:none;font-weight:700;border-bottom:1px solid var(--line)}
+html[data-theme="dark"] .rev .src a{color:var(--accent)}
+.pill{font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:999px;background:var(--weak);color:var(--accent2);white-space:nowrap}
+html[data-theme="dark"] .pill{color:var(--accent)}
+.pill.gray{background:var(--line);color:var(--muted)}
+.disclaimer{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.foot{text-align:center;font-size:11px;color:var(--muted);line-height:1.7;padding:18px 0 6px}
+.empty{text-align:center;padding:26px 12px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.empty b{display:block;font-size:15px;color:var(--text);margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div class="brand" id="brand">농학 자격증 CBT</div>
+    <button class="iconbtn" id="themeBtn" title="다크 모드" aria-label="다크 모드">🌙</button>
+  </div>
+  <div class="certbar" id="certbar"></div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="exam" aria-selected="true"><b>📝</b>시험</button>
+  <button data-tab="notes" aria-selected="false"><b>📚</b>정리본</button>
+  <button data-tab="review" aria-selected="false"><b>💬</b>후기</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="notes.js"></script>
+<script src="reviews.js"></script>
+<script>
+'use strict';
+/* ---------- state ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const S = {
+  cert: LS.get('cq_cert', 'organic'),
+  tab: 'exam',
+  mode: 'real',           // real | practice
+  screen: 'home',         // home | round | running | result | review
+  roundId: null,
+  practiceKind: 'round',  // round | subject | random | wrong
+  practiceSubject: 0,
+  run: null,              // current exam/practice run
+  notesSubject: 0,
+  openSections: {}
+};
+const marks = LS.get('cq_marks', {});        // {cert: {key:true}}
+const wrongs = LS.get('cq_wrong', {});       // {cert: {key:true}}
+const bests = LS.get('cq_best', {});         // {cert: {roundId: {score, pass, at}}}
+function saveMarks() { LS.set('cq_marks', marks); }
+function saveWrongs() { LS.set('cq_wrong', wrongs); }
+function saveBests() { LS.set('cq_best', bests); }
+
+const cert = () => DB.certs.find(c => c.id === S.cert);
+const round = id => cert().rounds.find(r => r.id === id);
+const qkey = (rid, n) => rid + ':' + n;
+const MARK = () => (marks[S.cert] || (marks[S.cert] = {}));
+const WRONG = () => (wrongs[S.cert] || (wrongs[S.cert] = {}));
+const BEST = () => (bests[S.cert] || (bests[S.cert] = {}));
+
+/* ---------- helpers ---------- */
+const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtTime = s => {
+  s = Math.max(0, s | 0);
+  const m = Math.floor(s / 60), ss = s % 60;
+  return String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+};
+const LETTER = ['①', '②', '③', '④'];
+
+/* ---------- render root ---------- */
+function render() {
+  document.documentElement.dataset.cert = S.cert;
+  renderCertbar();
+  const app = document.getElementById('app');
+  app.innerHTML = '';
+  if (S.tab === 'exam') app.appendChild(renderExam());
+  else if (S.tab === 'notes') app.appendChild(renderNotes());
+  else app.appendChild(renderReviews());
+  document.getElementById('tabbar').querySelectorAll('button').forEach(b => {
+    b.setAttribute('aria-selected', b.dataset.tab === S.tab ? 'true' : 'false');
+  });
+  window.scrollTo({ top: 0 });
+}
+
+function renderCertbar() {
+  const bar = document.getElementById('certbar');
+  bar.innerHTML = '';
+  DB.certs.forEach(c => {
+    const b = document.createElement('button');
+    b.innerHTML = c.emoji + ' ' + c.name;
+    b.setAttribute('aria-pressed', c.id === S.cert ? 'true' : 'false');
+    b.onclick = () => {
+      if (S.cert === c.id) return;
+      if (S.run && !S.run.done && !confirm('진행 중인 풀이가 사라집니다. 자격증을 바꿀까요?')) return;
+      S.cert = c.id; LS.set('cq_cert', c.id);
+      S.screen = 'home'; S.run = null; S.roundId = null; S.notesSubject = 0;
+      render();
+    };
+    bar.appendChild(b);
+  });
+}
+
+/* ---------- EXAM TAB ---------- */
+function renderExam() {
+  const c = cert();
+  if (S.screen === 'home') return examHome();
+  if (S.screen === 'running') return examRunning();
+  if (S.screen === 'result') return examResult();
+  return examHome();
+}
+
+function examHome() {
+  const c = cert();
+  const totalQ = c.rounds.reduce((a, r) => a + r.q.length, 0);
+  const wrap = el('<div></div>');
+
+  wrap.appendChild(el(`
+    <section class="hero">
+      <h1>${c.emoji} ${c.name} <span class="small muted" style="font-weight:600">필기 ${c.units || (c.hasFail ? 80 : 60)}문항</span></h1>
+      <p>${c.rounds.length}개 회차 · ${totalQ}문항 수록 · 실전 모드와 연습 모드</p>
+    </section>`));
+
+  const info = el('<section class="card"></section>');
+  info.innerHTML = '<h2>ℹ️ 시험 정보<span class="tag">2026년 기준</span></h2>';
+  Object.entries(c.info).forEach(([k, v]) => {
+    info.appendChild(el(`<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`));
+  });
+  wrap.appendChild(info);
+
+  /* mode */
+  const modeCard = el('<section class="card"></section>');
+  modeCard.innerHTML = '<h2>🎯 풀이 모드</h2>';
+  const seg = el(`<div class="seg">
+    <button data-m="real" aria-pressed="${S.mode === 'real'}">실전 모드<small>타이머 · 채점 후 해설</small></button>
+    <button data-m="practice" aria-pressed="${S.mode === 'practice'}">연습 모드<small>고르면 바로 해설</small></button>
+  </div>`);
+  seg.querySelectorAll('button').forEach(b => b.onclick = () => { S.mode = b.dataset.m; render(); });
+  modeCard.appendChild(seg);
+  wrap.appendChild(modeCard);
+
+  if (S.mode === 'real') {
+    const card = el('<section class="card"></section>');
+    card.innerHTML = `<h2>📄 회차 선택<span class="tag">${c.minutes}분 · ${c.hasFail ? 80 : 60}문항</span></h2>`;
+    const list = el('<div class="rlist"></div>');
+    const b = BEST();
+    c.rounds.forEach(r => {
+      const best = b[r.id];
+      const btn = el(`<button class="rrow" aria-pressed="${S.roundId === r.id}">
+        <span class="nm">${esc(r.label)}${best ? `<br><span class="best">최고 ${best.score}점 ${best.pass ? '합격' : ''}</span>` : ''}</span>
+        <span class="meta">${r.q.length}문항<br>${esc(r.date || '')}</span>
+      </button>`);
+      btn.onclick = () => { S.roundId = r.id; render(); };
+      list.appendChild(btn);
+    });
+    card.appendChild(list);
+    const note = (S.roundId && round(S.roundId).note) ? `<div class="hint" style="text-align:left">${esc(round(S.roundId).note)}</div>` : '';
+    card.appendChild(el(note));
+    card.appendChild(el(`<button class="cta" ${S.roundId ? '' : 'disabled style="opacity:.45"'}>실전 모드 시작</button>`)).onclick = () => {
+      if (!S.roundId) return;
+      startReal(S.roundId);
+    };
+    wrap.appendChild(card);
+  } else {
+    const card = el('<section class="card"></section>');
+    card.innerHTML = '<h2>연습 모드</h2>';
+    const seg2 = el(`<div class="seg" style="grid-template-columns:1fr 1fr">
+      <button data-k="round" aria-pressed="${S.practiceKind === 'round'}">회차 전체<small>한 회차를 차례로</small></button>
+      <button data-k="subject" aria-pressed="${S.practiceKind === 'subject'}">과목별<small>한 과목만 집중</small></button>
+      <button data-k="random" aria-pressed="${S.practiceKind === 'random'}">랜덤<small>과목마다 10문항</small></button>
+      <button data-k="wrong" aria-pressed="${S.practiceKind === 'wrong'}">오답 모아 풀기<small>틀린 것만 다시</small></button>
+    </div>`);
+    seg2.querySelectorAll('button').forEach(b => b.onclick = () => { S.practiceKind = b.dataset.k; render(); });
+    card.appendChild(seg2);
+
+    if (S.practiceKind === 'round') {
+      const sel = el('<select id="prSel"></select>');
+      c.rounds.forEach(r => sel.appendChild(el(`<option value="${r.id}">${esc(r.label)} (${r.q.length}문항)</option>`)));
+      sel.value = S.roundId || c.rounds[0].id;
+      sel.onchange = () => { S.roundId = sel.value; };
+      card.appendChild(el('<div style="height:10px"></div>'));
+      card.appendChild(sel);
+      card.appendChild(el(`<button class="cta">연습 시작</button>`)).onclick = () => startPractice('round', sel.value, 0);
+    } else if (S.practiceKind === 'subject') {
+      const sel = el('<select id="subSel"></select>');
+      c.subjects.forEach((s, i) => sel.appendChild(el(`<option value="${i}">${i + 1}과목 · ${esc(s)}</option>`)));
+      sel.value = String(S.practiceSubject);
+      sel.onchange = () => { S.practiceSubject = +sel.value; };
+      card.appendChild(el('<div style="height:10px"></div>'));
+      card.appendChild(sel);
+      const hold = el(`<div class="hint" style="text-align:left">전체 회차에서 이 과목 문항만 모아 풀 수 있습니다.</div>`);
+      card.appendChild(hold);
+      card.appendChild(el(`<button class="cta">과목별 연습 시작</button>`)).onclick = () => startPractice('subject', null, +sel.value);
+    } else if (S.practiceKind === 'random') {
+      card.appendChild(el(`<div class="hint" style="text-align:left">모든 회차에서 과목마다 10문항씩 무작위로 뽑습니다. 같은 문제가 다시 나오지 않게 중복을 걸러 냅니다.</div>`));
+      card.appendChild(el(`<button class="cta">랜덤 연습 시작</button>`)).onclick = () => startPractice('random');
+    } else {
+      const n = Object.keys(WRONG()).length;
+      card.appendChild(el(n
+        ? `<div class="hint" style="text-align:left">지금까지 틀린 문항 <b>${n}개</b>가 저장돼 있습니다. 맞히면 목록에서 빠집니다.</div>`
+        : `<div class="empty"><b>아직 저장된 오답이 없어요</b>연습 모드나 실전 모드에서 틀린 문제가 자동으로 모입니다.</div>`));
+      if (n) card.appendChild(el(`<button class="cta">오답 ${n}문항 풀기</button>`)).onclick = () => startPractice('wrong');
+    }
+    wrap.appendChild(card);
+  }
+
+  const foot = el(`<div class="foot">
+    문항 출처 · 유기농업기능사: 전자문제집 CBT 공개 기출(2015~2016) / 식물보호산업기사: silgi.kr 복원 기출(2023~2026)과 전자문제집 CBT 공개 기출(2020)<br>
+    개인 학습용 페이지입니다. 실제 시험의 문항·정답과 다를 수 있습니다.
+  </div>`);
+  wrap.appendChild(foot);
+  return wrap;
+}
+
+/* ---------- run builders ---------- */
+function startReal(rid) {
+  const c = cert(), r = round(rid);
+  S.run = {
+    kind: 'real', rid, cert: S.cert,
+    qs: r.q.map(q => Object.assign({}, q, { rid })),
+    idx: 0, ans: {}, marks: {}, left: c.minutes * 60, started: Date.now(), done: false
+  };
+  S.screen = 'running';
+  startTimer();
+  render();
+}
+
+function startPractice(kind, rid, subject) {
+  const c = cert();
+  let qs = [];
+  if (kind === 'round') {
+    const r = round(rid);
+    qs = r.q.map(q => Object.assign({}, q, { rid: r.id }));
+  } else if (kind === 'subject') {
+    const per = c.hasFail ? 20 : 20;
+    const parts = c.rounds.map(r => r.q.filter(q => q.si === subject).map(q => Object.assign({}, q, { rid: r.id })));
+    const maxLen = Math.max(...parts.map(p => p.length));
+    for (let i = 0; i < maxLen; i++) parts.forEach(p => { if (p[i]) qs.push(p[i]); });
+  } else if (kind === 'random') {
+    const seen = new Set();
+    const perSub = 10;
+    c.subjects.forEach((_, si) => {
+      const pool = [];
+      c.rounds.forEach(r => r.q.forEach(q => {
+        if (q.si !== si) return;
+        const k = q.s.trim().slice(0, 40);
+        if (seen.has(k)) return;
+        seen.add(k); pool.push(Object.assign({}, q, { rid: r.id }));
+      }));
+      for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      pool.slice(0, perSub).forEach(q => qs.push(q));
+    });
+  } else if (kind === 'wrong') {
+    const W = WRONG();
+    c.rounds.forEach(r => r.q.forEach(q => {
+      if (W[qkey(r.id, q.n)]) qs.push(Object.assign({}, q, { rid: r.id }));
+    }));
+  }
+  if (!qs.length) return;
+  S.run = { kind, rid: rid || 'practice', cert: S.cert, qs, idx: 0, ans: {}, marks: {}, started: Date.now(), done: false, left: 0 };
+  S.screen = 'running';
+  stopTimer();
+  render();
+}
+
+/* ---------- timer ---------- */
+let timerId = null;
+function startTimer() {
+  stopTimer();
+  timerId = setInterval(() => {
+    if (!S.run || S.run.done) return stopTimer();
+    S.run.left--;
+    if (S.run.left <= 0) { S.run.left = 0; stopTimer(); submitRun(true); return; }
+    const t = document.getElementById('timer');
+    if (t) {
+      t.textContent = fmtTime(S.run.left);
+      t.classList.toggle('low', S.run.left <= 300);
+    }
+  }, 1000);
+}
+function stopTimer() { if (timerId) clearInterval(timerId); timerId = null; }
+
+/* ---------- running ---------- */
+function examRunning() {
+  const run = S.run;
+  if (!run) { S.screen = 'home'; return examHome(); }
+  const c = cert();
+  const q = run.qs[run.idx];
+  const answered = Object.keys(run.ans).length;
+  const wrap = el('<div></div>');
+
+  const bar = el(`<div class="exambar"><div class="in">
+    <button class="iconbtn" id="exitBtn" aria-label="나가기">✕</button>
+    <span class="cnt">${run.idx + 1} / ${run.qs.length}</span>
+    ${run.kind === 'real' ? `<span class="timer" id="timer">${fmtTime(run.left)}</span>` : ''}
+    <span class="cnt" style="margin-left:auto">답 ${answered}</span>
+  </div></div>`);
+  wrap.appendChild(bar);
+  wrap.appendChild(el(`<div class="pbar"><i style="width:${(answered / run.qs.length) * 100}%"></i></div>`));
+
+  const inner = el('<div></div>');
+  const subjName = c.subjects[q.si] || '';
+  inner.appendChild(el(`<div class="qmeta">
+    <span class="badge">${esc(subjName)}</span>
+    <span class="badge gray">${esc(round(q.rid) ? round(q.rid).label : '랜덤')}</span>
+    ${q.fig ? '<span class="badge fig">자료형</span>' : ''}
+    <button class="star" id="starBtn" aria-pressed="${!!run.marks[q.n]}" aria-label="검토 표시">★</button>
+  </div>`));
+  inner.appendChild(el(`<div class="stem">${esc(q.s)}</div>`));
+
+  const opts = el('<div class="opts"></div>');
+  const picked = run.ans[q.n];
+  const revealed = (run.kind !== 'real') && picked != null;
+  q.o.forEach((txt, i) => {
+    const num = i + 1;
+    let cls = 'opt';
+    if (revealed) {
+      if (num === q.a) cls += ' right';
+      else if (num === picked) cls += ' wrong';
+    }
+    const b = el(`<button class="${cls}" aria-pressed="${picked === num}" ${revealed ? 'disabled' : ''}>
+      <span class="num">${num}</span><span class="txt">${esc(txt)}</span></button>`);
+    b.onclick = () => pick(num);
+    opts.appendChild(b);
+  });
+  inner.appendChild(opts);
+
+  if (revealed) {
+    const ok = picked === q.a;
+    const fb = el(`<div class="fb ${ok ? 'ok' : 'no'}">
+      <div class="hd">${ok ? '⭕ 정답' : '❌ 오답'} <span class="muted small">정답 ${LETTER[q.a - 1]} ${esc(q.o[q.a - 1])}</span></div>
+      ${q.e ? `<div class="ex">${esc(q.e)}</div>` : '<div class="ex muted">이 문항은 원문 해설이 없습니다. 정답만 확인하세요.</div>'}
+    </div>`);
+    inner.appendChild(fb);
+  }
+
+  const nav = el(`<div class="nav">
+    <button id="prevBtn" ${run.idx === 0 ? 'disabled' : ''}>이전</button>
+    ${run.kind === 'real'
+      ? `<button class="primary" id="nextBtn">${run.idx === run.qs.length - 1 ? '마지막 문항' : '다음'}</button>`
+      : `<button class="primary" id="nextBtn">${run.idx === run.qs.length - 1 ? '연습 마치기' : '다음'}</button>`}
+  </div>`);
+  inner.appendChild(nav);
+  if (run.kind === 'real') {
+    inner.appendChild(el(`<button class="ghost" id="submitBtn" style="margin-top:9px">답안 제출하고 채점</button>`));
+    inner.appendChild(el(`<div class="hint">실전 모드에서는 정답과 해설이 보이지 않습니다. 제출하면 한 번에 채점합니다.</div>`));
+  } else {
+    inner.appendChild(el(`<div class="hint">연습 모드 — 선지를 고르면 바로 정답·해설이 열립니다.</div>`));
+  }
+  wrap.appendChild(inner);
+
+  bar.querySelector('#exitBtn').onclick = () => {
+    if (confirm('그만두고 나갈까요? 지금까지 고른 답은 사라집니다.')) { stopTimer(); S.run = null; S.screen = 'home'; render(); }
+  };
+  inner.querySelector('#starBtn').onclick = (e) => {
+    run.marks[q.n] = !run.marks[q.n];
+    e.currentTarget.setAttribute('aria-pressed', run.marks[q.n] ? 'true' : 'false');
+  };
+  inner.querySelector('#prevBtn').onclick = () => { if (run.idx > 0) { run.idx--; render(); } };
+  inner.querySelector('#nextBtn').onclick = () => {
+    if (run.idx < run.qs.length - 1) { run.idx++; render(); }
+    else if (run.kind !== 'real') submitRun(false);
+  };
+  const sb = inner.querySelector('#submitBtn');
+  if (sb) sb.onclick = () => {
+    const un = run.qs.length - answered;
+    const star = Object.keys(run.marks).filter(k => run.marks[k]).length;
+    if (confirm(`채점할까요?\n\n답하지 않은 문항 ${un}개 · 검토 표시 ${star}개`)) submitRun(false);
+  };
+  return wrap;
+}
+
+function pick(num) {
+  const run = S.run;
+  if (!run || run.done) return;
+  const q = run.qs[run.idx];
+  if (run.kind !== 'real' && run.ans[q.n] != null) return;  // 이미 채점됨
+  run.ans[q.n] = num;
+  if (run.kind !== 'real') {
+    const W = WRONG();
+    if (num === q.a) delete W[qkey(q.rid, q.n)];
+    else W[qkey(q.rid, q.n)] = 1;
+    saveWrongs();
+  }
+  render();
+}
+
+/* ---------- submit & result ---------- */
+function scoreRun(run) {
+  const c = DB.certs.find(x => x.id === run.cert);
+  const per = {};
+  c.subjects.forEach((s, i) => { per[i] = { right: 0, total: 0 }; });
+  let right = 0;
+  run.qs.forEach(q => {
+    const p = per[q.si] || (per[q.si] = { right: 0, total: 0 });
+    p.total++;
+    if (run.ans[q.n] === q.a) { p.right++; right++; }
+  });
+  const total = run.qs.length;
+  const avg = Math.round((right / total) * 1000) / 10;
+  const subjects = c.subjects.map((name, i) => {
+    const p = per[i] || { right: 0, total: 0 };
+    const s = p.total ? Math.round((p.right / p.total) * 1000) / 10 : 0;
+    return { name, right: p.right, total: p.total, score: s };
+  });
+  let pass = avg >= c.passScore;
+  let failed = [];
+  if (c.hasFail) {
+    subjects.forEach(s => { if (s.total && s.score < c.failScore) { pass = false; failed.push(s.name); } });
+  }
+  return { right, total, avg, pass, subjects, failed };
+}
+
+function submitRun(auto) {
+  const run = S.run;
+  if (!run || run.done) return;
+  stopTimer();
+  run.done = true;
+  run.result = scoreRun(run);
+  const W = WRONG();
+  run.qs.forEach(q => {
+    if (run.ans[q.n] !== q.a) { W[qkey(q.rid, q.n)] = 1; }
+    else if (run.kind === 'wrong') delete W[qkey(q.rid, q.n)];
+  });
+  saveWrongs();
+  if (run.kind === 'real' && run.result.total === (cert().hasFail ? 80 : 60)) {
+    const b = BEST();
+    const prev = b[run.rid];
+    if (!prev || run.result.avg > prev.score) {
+      b[run.rid] = { score: run.result.avg, pass: run.result.pass, at: Date.now() };
+      saveBests();
+    }
+  }
+  S.screen = 'result';
+  render();
+  if (auto) setTimeout(() => alert('시험 시간이 끝나 자동 제출했습니다.'), 120);
+}
+
+function examResult() {
+  const run = S.run, r = run.result, c = cert();
+  const wrap = el('<div></div>');
+  const card = el('<section class="card"></section>');
+  card.appendChild(el(`<div class="score">
+    <div class="big ${r.pass ? 'pass' : 'fail'}">${r.avg}<span style="font-size:20px">점</span></div>
+    <div class="verdict">${r.pass ? '✅ 합격 기준 통과' : '❌ 합격 기준 미달'}</div>
+    <div class="sub">${r.right} / ${r.total}문항 정답 · 합격 기준 ${c.passScore}점${c.hasFail ? ' + 과목당 ' + c.failScore + '점' : ' (과락 없음)'}</div>
+  </div>`));
+
+  const tbl = el(`<table class="stbl"><thead><tr>
+    <th>과목</th><th>정답</th><th>점수</th><th>판정</th>
+  </tr></thead><tbody></tbody></table>`);
+  const tb = tbl.querySelector('tbody');
+  r.subjects.forEach(s => {
+    const over = c.hasFail && s.total && s.score < c.failScore;
+    tb.appendChild(el(`<tr>
+      <td>${esc(s.name)}</td><td>${s.right}/${s.total}</td>
+      <td class="${over ? 'failcell' : ''}">${s.score}</td>
+      <td class="${over ? 'failcell' : 'passcell'}">${s.total === 0 ? '-' : over ? '과락' : '통과'}</td>
+    </tr>`));
+  });
+  card.appendChild(tbl);
+
+  card.appendChild(el(c.hasFail
+    ? `<div class="notice ${r.failed.length ? 'bad' : ''}">${r.failed.length ? '과락 과목: ' + r.failed.map(esc).join(', ') + ' — 평균이 60점을 넘어도 한 과목이 40점 미만이면 불합격입니다.' : '모든 과목 40점 이상, 평균 60점 이상 — 실제 시험 기준으로도 합격권입니다.'}</div>`
+    : `<div class="notice">유기농업기능사 필기는 과락이 없어 총점 60점 이상이면 합격입니다.${r.avg >= 60 ? '' : ' 지금 점수는 ' + r.avg + '점이니 ' + Math.ceil((60 - r.avg) * 0.6) + '문항 정도를 더 맞혀야 합니다.'}</div>`));
+
+  card.appendChild(el(`<div style="display:flex;gap:9px;margin-top:14px">
+    <button class="ghost" id="againBtn" style="flex:1">다시 풀기</button>
+    <button class="ghost" id="homeBtn" style="flex:1">회차 선택으로</button>
+  </div>`));
+  wrap.appendChild(card);
+
+  /* wrong review list */
+  const wrongList = run.qs.filter(q => run.ans[q.n] !== q.a);
+  const card2 = el('<section class="card"></section>');
+  card2.innerHTML = `<h2>📌 오답 다시 보기<span class="tag">${wrongList.length}문항</span></h2>`;
+  if (!wrongList.length) {
+    card2.appendChild(el('<div class="empty"><b>틀린 문항이 없어요</b>이번 회차를 모두 맞혔습니다.</div>'));
+  } else {
+    wrongList.forEach((q, i) => {
+      const my = run.ans[q.n];
+      const acc = el(`<div class="accordion"></div>`);
+      const head = el(`<button>
+        <span class="badge gray">${q.n}</span>
+        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(q.s)}</span>
+        <span class="arw">▶</span></button>`);
+      const body = el(`<div class="acc-body hide"></div>`);
+      body.innerHTML = `
+        <p class="small muted">${esc(c.subjects[q.si] || '')}</p>
+        <div style="font-weight:650;margin-bottom:8px">${esc(q.s)}</div>
+        ${q.o.map((o, j) => `<div style="padding:7px 9px;border-radius:9px;margin-bottom:5px;border:1px solid var(--line);${j + 1 === q.a ? 'border-color:var(--rightline);background:var(--rightbg)' : j + 1 === my ? 'border-color:var(--wrongline);background:var(--wrongbg)' : ''}">
+          <b>${LETTER[j]}</b> ${esc(o)} ${j + 1 === q.a ? '<span class="small" style="color:var(--right);font-weight:800">정답</span>' : ''}${j + 1 === my && my !== q.a ? '<span class="small" style="color:var(--wrong);font-weight:800">내 답</span>' : ''}
+        </div>`).join('')}
+        <div class="tipbox">${q.e ? esc(q.e) : '원문 해설이 없습니다.'}</div>`;
+      head.onclick = () => { body.classList.toggle('hide'); head.querySelector('.arw').style.transform = body.classList.contains('hide') ? '' : 'rotate(90deg)'; };
+      acc.appendChild(head); acc.appendChild(body);
+      card2.appendChild(acc);
+    });
+  }
+  wrap.appendChild(card2);
+
+  wrap.querySelector('#againBtn').onclick = () => { const id = run.rid; S.run = null; if (run.kind === 'real') startReal(id); else startPractice(run.kind, id === 'practice' ? null : id, 0); };
+  wrap.querySelector('#homeBtn').onclick = () => { S.run = null; S.screen = 'home'; render(); };
+  return wrap;
+}
+
+/* ---------- NOTES TAB ---------- */
+function renderNotes() {
+  const c = cert();
+  const notes = NOTES[S.cert];
+  const wrap = el('<div></div>');
+  wrap.appendChild(el(`<section class="hero"><h1>📚 ${esc(c.name)} 정리본</h1><p>쉬운 말 설명 + 숫자 비교표 + 암기 팁으로 과목별 핵심만 묶었습니다.</p></section>`));
+  wrap.appendChild(el(`<div class="notice">${esc(notes.intro)}</div>`));
+
+  const seg = el('<div class="seg" style="grid-template-columns:' + notes.subjects.map(() => '1fr').join(' ') + ';margin:14px 0 12px"></div>');
+  notes.subjects.forEach((s, i) => {
+    const b = el(`<button aria-pressed="${S.notesSubject === i}" style="font-size:12.5px;padding:10px 6px">${esc(s.name.replace(' (유기축산 포함)', ''))}</button>`);
+    b.onclick = () => { S.notesSubject = i; S.openSections = {}; render(); };
+    seg.appendChild(b);
+  });
+  wrap.appendChild(seg);
+
+  const sub = notes.subjects[S.notesSubject] || notes.subjects[0];
+  sub.sections.forEach((sec, i) => {
+    const openKey = S.notesSubject + ':' + i;
+    const open = !!S.openSections[openKey];
+    const acc = el(`<div class="accordion"></div>`);
+    const btn = el(`<button aria-expanded="${open}">${esc(sec.title)}<span class="arw">▶</span></button>`);
+    const body = el('<div class="acc-body"></div>');
+    sec.blocks.forEach(b => {
+      if (b.t === 'p') body.appendChild(el(`<p>${esc(b.x)}</p>`));
+      else if (b.t === 'ul') body.appendChild(el(`<ul>${b.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`));
+      else if (b.t === 'tip') body.appendChild(el(`<div class="tipbox"><b>암기 팁</b> · ${esc(b.x)}</div>`));
+      else if (b.t === 'warn') body.appendChild(el(`<div class="warnbox">${esc(b.x)}</div>`));
+      else if (b.t === 'table') {
+        const t = el(`<table class="ntable"><thead><tr>${b.head.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody></tbody></table>`);
+        const tb = t.querySelector('tbody');
+        b.rows.forEach(r => tb.appendChild(el(`<tr>${r.map(cd => `<td>${esc(cd)}</td>`).join('')}</tr>`)));
+        body.appendChild(t);
+      }
+    });
+    if (!open) body.classList.add('hide');
+    btn.onclick = () => {
+      const now = body.classList.contains('hide');
+      body.classList.toggle('hide', !now);
+      btn.setAttribute('aria-expanded', now ? 'true' : 'false');
+      S.openSections[openKey] = now;
+    };
+    acc.appendChild(btn); acc.appendChild(body);
+    wrap.appendChild(acc);
+  });
+  wrap.appendChild(el(`<div class="foot">정리본은 시험 출제기준(2025~2027 적용)과 공개 기출의 반복 주제를 바탕으로 직접 정리했습니다.<br>수치는 법령·고시 개정으로 바뀔 수 있으니 접수 전 큐넷 공고를 확인하세요.</div>`));
+  return wrap;
+}
+
+/* ---------- REVIEW TAB ---------- */
+function renderReviews() {
+  const R = REVIEWS[S.cert];
+  const wrap = el('<div></div>');
+  wrap.appendChild(el(`<section class="hero"><h1>💬 ${esc(cert().name)} 후기</h1><p>실제 응시자·합격자 글에서 뽑은 체감 난이도, 공부법, CBT·실기 팁입니다.</p></section>`));
+  R.groups.forEach(g => {
+    wrap.appendChild(el(`<h2 style="font-size:15px;margin:18px 0 4px">${esc(g.title)}</h2>`));
+    if (g.desc) wrap.appendChild(el(`<p class="small muted" style="margin:0 0 10px">${esc(g.desc)}</p>`));
+    g.items.forEach(it => {
+      const card = el(`<div class="rev"></div>`);
+      card.appendChild(el(`<div class="top"><span class="ttl">${esc(it.title)}</span>${it.badge ? `<span class="pill">${esc(it.badge)}</span>` : ''}</div>`));
+      if (it.who) card.appendChild(el(`<div class="who">${esc(it.who)}</div>`));
+      const body = el('<div class="body"></div>');
+      if (Array.isArray(it.body)) body.appendChild(el(`<ul>${it.body.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`));
+      else body.appendChild(el(`<p style="margin:6px 0 0">${esc(it.body)}</p>`));
+      card.appendChild(body);
+      card.appendChild(el(`<div class="src"><span>출처</span><a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${esc(it.source)}</a><span>· ${esc(it.when)}</span></div>`));
+      wrap.appendChild(card);
+    });
+  });
+  wrap.appendChild(el(`<div class="disclaimer">${esc(R.disclaimer)}</div>`));
+  return wrap;
+}
+
+/* ---------- tab / theme ---------- */
+document.getElementById('tabbar').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (S.tab === b.dataset.tab) return;
+  if (S.run && !S.run.done && S.tab === 'exam') {
+    if (!confirm('풀이 중입니다. 나가면 고른 답이 사라집니다. 이동할까요?')) return;
+    stopTimer(); S.run = null; S.screen = 'home';
+  }
+  S.tab = b.dataset.tab;
+  render();
+});
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+}
+applyTheme(LS.get('cq_theme', 'light'));
+themeBtn.onclick = () => {
+  const next = (document.documentElement.dataset.theme === 'dark') ? 'light' : 'dark';
+  LS.set('cq_theme', next);
+  applyTheme(next);
+};
+
+/* ---------- boot ---------- */
+if (!DB.certs.find(c => c.id === S.cert)) S.cert = DB.certs[0].id;
+render();
+</script>
+</body>
+</html>
